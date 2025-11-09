@@ -11,10 +11,10 @@ import Loader from "../Loader/Loader";
 import ErrorMessage from "../ErrorMessage/ErrorMessage";
 
 function App() {
-  const [movie, setMovie] = useState<Movie[]>([]);
+  const [movies, setMovie] = useState<Movie[]>([]);
   const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
 
-  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+  // const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [isError, setIsError] = useState<boolean>(false);
@@ -43,18 +43,18 @@ function App() {
   const handleClick = (movie: Movie) => {
     console.log(movie);
     setSelectedMovie(movie);
-    setIsModalOpen(true);
+    // setIsModalOpen(true);
   };
-  const closeModal = () => setIsModalOpen(false);
+  // const closeModal = () => setIsModalOpen(false);
 
   return (
     <>
       <SearchBar onSubmit={handleSubmit} />
       {isLoading && <Loader />}
       {isError && <ErrorMessage />}
-      <MovieGrid movies={movie} onSelect={handleClick} />
-      {isModalOpen && selectedMovie && (
-        <MovieModal movie={selectedMovie} onClose={closeModal} />
+      <MovieGrid movies={movies} onSelect={handleClick} />
+      {selectedMovie && (
+        <MovieModal movie={selectedMovie} onClose={()=>setSelectedMovie(null)} />
       )}
       <Toaster position="top-center" />
     </>
